@@ -12,8 +12,6 @@ const pin = select(".work-pin");
 const gallery = select(".gallery");
 const projects = all(".project");
 const buttons = all(".project-open");
-const portal = select(".perspective");
-const words = all(".portal-words p");
 const stack = all("[data-stack]");
 const hero = select(".hero");
 const marquee = select(".marquee");
@@ -41,12 +39,6 @@ function draw() {
   const heroProgress = clamp(-hero.getBoundingClientRect().top / height);
   set(hero, "--hero-shift", `${heroProgress * 115}px`);
   set(hero, "--hero-scale", 1.06 + heroProgress * .16);
-
-  const portalProgress = clamp(-portal.getBoundingClientRect().top / Math.max(1, portal.offsetHeight - height));
-  set(portal, "--portal-size", `${clamp((portalProgress - .10) / .56) * 75}%`);
-  set(portal, "--portal-opacity", clamp((portalProgress - .26) / .12));
-  const activeWord = Math.min(words.length - 1, Math.max(0, Math.floor((portalProgress - .31) / .22)));
-  words.forEach((word, index) => word.classList.toggle("active", index === activeWord));
 
   const progress = desktop.matches ? clamp(-work.getBoundingClientRect().top / Math.max(1, travel)) : 1;
   set(work, "--gallery-shift", `${-progress * travel}px`);
@@ -91,7 +83,7 @@ function sizeGallery() {
   travel = desktop.matches ? Math.max(0, gallery.offsetWidth - pin.clientWidth + edge * 2) : 0;
   set(work, "--travel", `${travel}px`);
   if (reduced.matches) {
-    [work, hero, portal, marquee, portrait, footer, ...stack, ...projects].forEach((element) => {
+    [work, hero, marquee, portrait, footer, ...stack, ...projects].forEach((element) => {
       [...element.style].filter((property) => property.startsWith("--") && property !== "--index").forEach((property) => element.style.removeProperty(property));
     });
   }

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="motion.js" defer></script>
 <script src="contact.js" defer></script>
+<script src="toolkit.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,13 +17,70 @@
 <section class="hero" id="top">
   <div class="hero-art" aria-hidden="true"></div>
   <div class="hero-copy"><p class="eyebrow">ANHAR K P / PORTFOLIO</p><h1><span><b>Websites</b></span><span><b><i>in motion.</i></b></span></h1><p class="hero-note">Senior HubSpot CMS Developer · Kerala, India</p></div>
-  <div class="hero-bottom"><a href="#work">Explore the work</a><a href="#perspective" aria-label="Scroll to perspective"><span aria-hidden="true">↓</span></a></div>
+  <div class="hero-bottom"><a href="#work">Explore the work</a><a href="#perspective" aria-label="Scroll to the toolkit"><span aria-hidden="true">↓</span></a></div>
 </section>
-<section class="perspective" id="perspective" data-progress>
-  <div class="portal">
-    <div class="portal-copy"><p class="eyebrow">Perspective</p><h2>Look a little <em>closer.</em></h2></div>
-    <div class="portal-fill" aria-hidden="true"></div>
-    <div class="portal-words"><p>How should it feel?</p><p>How will it be edited?</p><p>How fast can it load?</p></div>
+<section class="toolkit" id="perspective" aria-labelledby="toolkit-title">
+  <div class="toolkit-stage">
+    <div class="toolkit-intro">
+      <p class="eyebrow">Design to deployment</p>
+      <h2 id="toolkit-title">My toolkit.</h2>
+      <p>Scroll through the stack or choose a tool to see where it fits.</p>
+      <div class="toolkit-meter" aria-hidden="true"></div>
+    </div>
+    <fieldset class="toolkit-board">
+      <legend class="visually-hidden">Explore the tools</legend>
+      <div class="toolkit-rings" aria-hidden="true"></div>
+      <div class="toolkit-options">
+      <div class="toolkit-option" style="--tool-color:#bd83ff;--tool-shift:-27px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-figma" aria-describedby="tool-copy-figma" checked>
+        <label class="toolkit-tile" for="tool-figma">
+          <img src="images/tools/figma.svg" alt="" width="34" height="34">
+          <span>Figma</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-figma"><strong>Design handoff</strong><p>Translate design files into responsive layouts, reusable components, and interaction details.</p></div>
+      </div>
+      <div class="toolkit-option" style="--tool-color:#ff7957;--tool-shift:0px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-hubspot" aria-describedby="tool-copy-hubspot">
+        <label class="toolkit-tile" for="tool-hubspot">
+          <img src="images/tools/hubspot.svg" alt="" width="34" height="34">
+          <span>HubSpot</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-hubspot"><strong>Custom CMS builds</strong><p>Develop custom HubSpot themes, templates, and modules with HubL and HubDB.</p></div>
+      </div>
+      <div class="toolkit-option" style="--tool-color:#56b8e8;--tool-shift:27px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-wordpress" aria-describedby="tool-copy-wordpress">
+        <label class="toolkit-tile" for="tool-wordpress">
+          <img src="images/tools/wordpress.svg" alt="" width="34" height="34">
+          <span>WordPress</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-wordpress"><strong>Editable websites</strong><p>Build and customize WordPress sites with content structures clients can maintain.</p></div>
+      </div>
+      <div class="toolkit-option" style="--tool-color:#f7df50;--tool-shift:27px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-javascript" aria-describedby="tool-copy-javascript">
+        <label class="toolkit-tile" for="tool-javascript">
+          <img src="images/tools/javascript.svg" alt="" width="34" height="34">
+          <span>JavaScript</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-javascript"><strong>Front-end interaction</strong><p>Build responsive interfaces, accessible controls, and scroll-driven motion.</p></div>
+      </div>
+      <div class="toolkit-option" style="--tool-color:#abdc70;--tool-shift:0px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-shopify" aria-describedby="tool-copy-shopify">
+        <label class="toolkit-tile" for="tool-shopify">
+          <img src="images/tools/shopify.svg" alt="" width="34" height="34">
+          <span>Shopify</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-shopify"><strong>Storefront development</strong><p>Customize storefront layouts and theme sections for online shops.</p></div>
+      </div>
+      <div class="toolkit-option" style="--tool-color:#e7e1fd;--tool-shift:-27px">
+        <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-github" aria-describedby="tool-copy-github">
+        <label class="toolkit-tile" for="tool-github">
+          <img src="images/tools/github.svg" alt="" width="34" height="34">
+          <span>GitHub</span>
+        </label>
+        <div class="toolkit-description" id="tool-copy-github"><strong>Version control</strong><p>Track and review source changes, and publish static builds with GitHub Pages.</p></div>
+      </div>
+      </div>
+    </fieldset>
   </div>
 </section>
 <section class="work" id="work" data-progress aria-labelledby="work-title">
