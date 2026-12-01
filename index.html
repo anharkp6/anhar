@@ -138,10 +138,12 @@
 </section>
 <section class="contact" id="contact" data-progress>
  <p class="eyebrow">Contact</p><h2 data-reveal>Let’s make<br><em>something.</em></h2>
- <form class="inquiry-form" id="inquiry-form" aria-describedby="inquiry-instructions" action="mailto:kpanhar6@gmail.com" method="post" enctype="text/plain">
+ <form class="inquiry-form" id="inquiry-form" aria-describedby="inquiry-instructions" data-endpoint="" method="post">
   <h3>Project inquiry</h3>
-  <p id="inquiry-instructions">This form opens a draft in your email app. Send it there to get in touch.</p>
-  <div class="inquiry-fields">
+  <p id="inquiry-instructions">Online submissions are temporarily unavailable. You can still contact me using the links below.</p>
+  <fieldset class="inquiry-fields" disabled>
+   <legend class="visually-hidden">Inquiry details</legend>
+   <label class="inquiry-trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
    <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
    <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
    <label>Company (optional) <input name="company" autocomplete="organization" maxlength="100"></label>
@@ -156,10 +158,12 @@
     </select>
    </label>
    <label class="inquiry-message">Project details <textarea name="details" rows="5" maxlength="1500" required></textarea></label>
-  </div>
-  <button class="pill" type="submit">Open email draft</button>
+  </fieldset>
+  <button class="pill" type="submit" disabled>Send inquiry</button>
+  <p class="inquiry-status" role="status"></p>
  </form>
  <a class="pill" href="mailto:kpanhar6@gmail.com">Email me</a> <a class="pill" href="https://www.linkedin.com/in/anhar-kp">LinkedIn</a> <a class="pill" href="https://github.com/anharkp6">GitHub</a>
+ <p class="traffic-preferences" hidden><label><input type="checkbox"> Share anonymous visit statistics</label></p>
  <footer><span>ANHAR K P / PORTFOLIO</span><a href="#top">Back to top ↑</a></footer>
  <div class="footer-mark" aria-hidden="true">anhar.</div>
 </section>

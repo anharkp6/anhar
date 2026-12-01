@@ -231,3 +231,9 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   .toolkit-meter,
   .toolkit-rings { display: none; }
 }
+
+.inquiry-fields { border: 0; padding: 0; min-width: 0; }
+.inquiry-fields .inquiry-trap { display: none; }
+.inquiry-form button:disabled { opacity: .6; cursor: default; }
+.inquiry-status:empty { display: none; }
+.traffic-preferences { margin-top: 2rem; }
