@@ -12,7 +12,6 @@
     const sessionWindow = 30 * 60 * 1000;
     const campaign = new URLSearchParams(location.search);
     let inquiryId = crypto.randomUUID();
-    let conversion = "";
     let visit;
 
     const read = (key) => {
@@ -50,8 +49,7 @@
         session: visit.session,
         site: location.hostname,
         page: location.pathname,
-        seconds: Math.floor(seconds / 1000),
-        conversion
+        seconds: Math.floor(seconds / 1000)
       }, { keepalive: true }).catch(() => {});
     }
 
@@ -100,7 +98,6 @@
         const response = await post(fields, { signal: AbortSignal.timeout(15000) });
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error("Submission not confirmed");
-        conversion = inquiryId;
         inquiryId = crypto.randomUUID();
         recordVisit();
         form.reset();
