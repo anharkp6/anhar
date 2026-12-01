@@ -159,3 +159,27 @@ addEventListener("resize", sizeGallery);
 desktop.addEventListener("change", sizeGallery);
 reduced.addEventListener("change", sizeGallery);
 sizeGallery();
+
+const inquiryForm = select("#inquiry-form");
+const emailContact = select('.contact a[href^="mailto:"]');
+
+inquiryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fields = new FormData(inquiryForm);
+  const name = fields.get("name").trim();
+  const email = fields.get("email").trim();
+  const company = fields.get("company").trim();
+  const service = fields.get("service");
+  const details = fields.get("details").trim();
+  const body = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Company: ${company || "Not provided"}`,
+    `Service: ${service}`,
+    "",
+    details
+  ].join("\r\n");
+  const subject = encodeURIComponent("Portfolio project inquiry");
+  location.href = `${emailContact.href}?subject=${subject}&body=${encodeURIComponent(body)}`;
+});
+inquiryForm.hidden = false;

@@ -79,6 +79,27 @@
 </section>
 <section class="contact" id="contact" data-progress>
  <p class="eyebrow">Contact</p><h2 data-reveal>Let’s make<br><em>something.</em></h2>
+ <form class="inquiry-form" id="inquiry-form" aria-describedby="inquiry-instructions" hidden>
+  <h3>Project inquiry</h3>
+  <p id="inquiry-instructions">This form opens a draft in your email app. Send it there to get in touch.</p>
+  <div class="inquiry-fields">
+   <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+   <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+   <label>Company (optional) <input name="company" autocomplete="organization" maxlength="100"></label>
+   <label>What do you need?
+    <select name="service" required>
+     <option value="">Select a service</option>
+     <option>HubSpot CMS development</option>
+     <option>WordPress development</option>
+     <option>Front-end development</option>
+     <option>Website performance</option>
+     <option>Other</option>
+    </select>
+   </label>
+   <label class="inquiry-message">Project details <textarea name="details" rows="5" maxlength="1500" required></textarea></label>
+  </div>
+  <button class="pill" type="submit">Open email draft</button>
+ </form>
  <a class="pill" href="mailto:kpanhar6@gmail.com">Email me</a> <a class="pill" href="https://www.linkedin.com/in/anhar-kp">LinkedIn</a> <a class="pill" href="https://github.com/anharkp6">GitHub</a>
  <footer><span>ANHAR K P / PORTFOLIO</span><a href="#top">Back to top ↑</a></footer>
  <div class="footer-mark" aria-hidden="true">anhar.</div>

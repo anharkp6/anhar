@@ -65,3 +65,42 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
 @media (max-width: 680px) {
   .project-directory ul { grid-template-columns: 1fr; }
 }
+
+.inquiry-form {
+  max-width: 44rem;
+  margin-top: 2.75rem;
+  border: 1px solid #ffffff4a;
+  border-radius: .6rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.inquiry-form h3 { font-size: 1.5rem; }
+.inquiry-form p { margin-top: .6rem; line-height: 1.5; }
+.inquiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.inquiry-fields label { display: grid; align-content: start; gap: .45rem; }
+.inquiry-message { grid-column: 1 / -1; }
+.inquiry-fields input,
+.inquiry-fields select,
+.inquiry-fields textarea {
+  width: 100%;
+  border: 1px solid #ffffff75;
+  border-radius: .35rem;
+  padding: .7rem;
+  background: #272b1e;
+  color: var(--paper);
+  font: inherit;
+}
+.inquiry-fields textarea { resize: vertical; }
+.inquiry-form button {
+  background: var(--acid);
+  color: var(--ink);
+  margin-top: 1.25rem;
+}
+.inquiry-form button:hover { background: var(--paper); }
+@media (max-width: 600px) {
+  .inquiry-fields { grid-template-columns: 1fr; }
+}
