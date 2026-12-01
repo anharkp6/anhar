@@ -89,8 +89,8 @@
       fields.set("kind", "inquiry");
       fields.set("id", inquiryId);
       fields.set("view", visit?.id || "");
-      fields.set("source", campaign.get("utm_source") || "");
-      fields.set("medium", campaign.get("utm_medium") || "");
+      fields.set("source", campaign.get("utm_source") || form.dataset.inquirySource || "");
+      fields.set("medium", campaign.get("utm_medium") || (form.dataset.inquirySource ? "chat" : ""));
       fields.set("campaign", campaign.get("utm_campaign") || "");
       button.disabled = true;
       status.textContent = "Sending…";
@@ -101,6 +101,7 @@
         inquiryId = crypto.randomUUID();
         recordVisit();
         form.reset();
+        delete form.dataset.inquirySource;
         status.textContent = "Thanks. Your inquiry was received.";
       } catch {
         status.textContent = "We couldn’t confirm delivery. Try again or use the contact links below.";
