@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="style.css">
 <script src="motion.js" defer></script>
 <script src="contact.js" defer></script>
-<script src="toolkit.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="navigation.js" defer></script>
+<script src="content.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,49 +27,49 @@
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow">Web developer · Kerala, India</p>
-    <h1 id="hero-title"><span><b>Anhar <i>K P</i></b></span></h1>
-    <p class="hero-role">HubSpot CMS Team Lead at Straight Growth</p>
-    <p class="hero-note">I build responsive websites and custom CMS components that content teams can edit with confidence.</p>
-    <div class="hero-actions"><a href="#work">View selected work</a><a href="#about">Get to know me</a></div>
+    <p class="eyebrow" data-content-text="top.text.1">Web developer · Kerala, India</p>
+    <h1 id="hero-title"><span><b><span class="hero-given-name" data-inline-name data-content-text="top.text.2">Anhar</span> <i data-content-text="top.text.3">K P</i></b></span></h1>
+    <p class="hero-role" data-content-text="top.text.4">HubSpot CMS Team Lead at Straight Growth</p>
+    <p class="hero-note" data-content-text="top.text.5">I build responsive websites and custom CMS components that content teams can edit with confidence.</p>
+    <div class="hero-actions"><a href="#work" data-content-link="top.link.1">View selected work</a><a href="#about" data-content-link="top.link.2">Get to know me</a></div>
   </div>
   <figure class="hero-portrait">
-    <div class="hero-art"><img src="images/anhar-blue-900.webp" srcset="images/anhar-blue-480.webp 480w, images/anhar-blue-900.webp 900w" sizes="(max-width: 760px) 92vw, 42vw" alt="Anhar K P standing in a light blue shirt" width="900" height="900" fetchpriority="high" decoding="async"></div>
+    <div class="hero-art"><img src="images/anhar-blue-900.webp" srcset="images/anhar-blue-480.webp 480w, images/anhar-blue-900.webp 900w" sizes="(max-width: 760px) 92vw, 42vw" alt="Anhar K P standing in a light blue shirt" width="900" height="900" fetchpriority="high" decoding="async" data-content-image="top.image.1" data-content-alt="top.alt.1"></div>
   </figure>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
   <header class="story-heading">
-    <p class="eyebrow">My story</p>
-    <h2 id="about-title"><span data-reveal>From a business family</span> <em data-reveal>to a CMS team lead.</em></h2>
+    <p class="eyebrow" data-content-text="about.text.1">My story</p>
+    <h2 id="about-title"><span data-reveal data-content-text="about.text.2">From a business family</span> <em data-reveal data-content-text="about.text.3">to a CMS team lead.</em></h2>
   </header>
   <div class="story-grid">
     <div class="story-photos" aria-label="Images from Anhar’s portfolio">
       <figure class="story-photo story-photo--portrait">
-        <img src="images/anhar-headshot.webp" alt="Anhar K P smiling in a checked shirt" width="941" height="1672" loading="lazy" decoding="async">
+        <img src="images/anhar-headshot.webp" alt="Anhar K P smiling in a checked shirt" width="941" height="1672" loading="lazy" decoding="async" data-content-image="about.image.1" data-content-alt="about.alt.1">
       </figure>
       <figure class="story-photo story-photo--illustration">
-        <img src="images/anhar-menu.webp" alt="Illustration of Anhar working at a laptop" width="720" height="720" loading="lazy" decoding="async">
+        <img src="images/anhar-menu.webp" alt="Illustration of Anhar working at a laptop" width="720" height="720" loading="lazy" decoding="async" data-content-image="about.image.2" data-content-alt="about.alt.2">
       </figure>
       <figure class="story-photo story-photo--workspace">
-        <img src="images/developer-workspace.webp" alt="Laptop and monitor displaying code in a developer workspace" width="900" height="599" loading="lazy" decoding="async">
+        <img src="images/developer-workspace.webp" alt="Laptop and monitor displaying code in a developer workspace" width="900" height="599" loading="lazy" decoding="async" data-content-image="about.image.3" data-content-alt="about.alt.3">
       </figure>
     </div>
     <div class="story-chapters">
       <article class="story-chapter">
-        <p class="eyebrow" data-reveal>Kerala, India</p>
-        <h3 data-reveal>Where it began.</h3>
-        <p data-reveal>I grew up in Kerala in a business family with no technical background. As a boy, I was more familiar with the world of business than with how websites were built.</p>
+        <p class="eyebrow" data-reveal data-content-text="about.text.4">Kerala, India</p>
+        <h3 data-reveal data-content-text="about.text.5">Where it began.</h3>
+        <p data-reveal data-content-text="about.text.6">I grew up in Kerala in a business family with no technical background. As a boy, I was more familiar with the world of business than with how websites were built.</p>
       </article>
       <article class="story-chapter">
-        <p class="eyebrow" data-reveal>Learning the craft</p>
-        <h3 data-reveal>From design to code.</h3>
-        <p data-reveal>I went on to study computer science and engineering, then started working in front-end development and HubSpot CMS. Across agency teams, I learned to turn designs into responsive sites and build themes, templates, and modules that content teams could manage on their own.</p>
+        <p class="eyebrow" data-reveal data-content-text="about.text.7">Learning the craft</p>
+        <h3 data-reveal data-content-text="about.text.8">From design to code.</h3>
+        <p data-reveal data-content-text="about.text.9">I went on to study computer science and engineering, then started working in front-end development and HubSpot CMS. Across agency teams, I learned to turn designs into responsive sites and build themes, templates, and modules that content teams could manage on their own.</p>
       </article>
       <article class="story-chapter">
-        <p class="eyebrow" data-reveal>Straight Growth</p>
-        <h3 data-reveal>Leading a CMS team.</h3>
-        <p data-reveal>Today I lead the HubSpot CMS team at Straight Growth. I still bring that business perspective to the work. I think about who will use a website, who will maintain it, and what they need it to do.</p>
-        <a class="editorial-link" href="#experience">Explore my experience</a>
+        <p class="eyebrow" data-reveal data-content-text="about.text.10">Straight Growth</p>
+        <h3 data-reveal data-content-text="about.text.11">Leading a CMS team.</h3>
+        <p data-reveal data-content-text="about.text.12">Today I lead the HubSpot CMS team at Straight Growth. I still bring that business perspective to the work. I think about who will use a website, who will maintain it, and what they need it to do.</p>
+        <a class="editorial-link" href="#experience" data-content-link="about.link.1">Explore my experience</a>
       </article>
     </div>
   </div>
@@ -77,9 +77,9 @@
 <section class="toolkit" id="perspective" aria-labelledby="toolkit-title">
   <div class="toolkit-stage">
     <div class="toolkit-intro">
-      <p class="eyebrow">Design to deployment</p>
-      <h2 id="toolkit-title">My toolkit.</h2>
-      <p>Scroll through the stack or choose a tool to see where it fits.</p>
+      <p class="eyebrow" data-content-text="perspective.text.1">Design to deployment</p>
+      <h2 id="toolkit-title" data-content-text="perspective.text.2">My toolkit.</h2>
+      <p data-content-text="perspective.text.3">Choose a tool to see where it fits in my work.</p>
       <div class="toolkit-meter" aria-hidden="true"></div>
     </div>
     <fieldset class="toolkit-board">
@@ -89,50 +89,50 @@
       <div class="toolkit-option" style="--tool-color:#bd83ff;--tool-shift:-27px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-figma" aria-describedby="tool-copy-figma" checked>
         <label class="toolkit-tile" for="tool-figma">
-          <img src="images/tools/figma.svg" alt="" width="34" height="34">
-          <span>Figma</span>
+          <img src="images/tools/figma.svg" alt="" width="34" height="34" data-content-image="perspective.image.1">
+          <span data-content-text="perspective.text.4">Figma</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-figma"><strong>Design handoff</strong><p>Translate design files into responsive layouts, reusable components, and interaction details.</p></div>
+        <div class="toolkit-description" id="tool-copy-figma"><strong data-content-text="perspective.text.5">Design handoff</strong><p data-content-text="perspective.text.6">Translate design files into responsive layouts, reusable components, and interaction details.</p></div>
       </div>
       <div class="toolkit-option" style="--tool-color:#ff7957;--tool-shift:0px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-hubspot" aria-describedby="tool-copy-hubspot">
         <label class="toolkit-tile" for="tool-hubspot">
-          <img src="images/tools/hubspot.svg" alt="" width="34" height="34">
-          <span>HubSpot</span>
+          <img src="images/tools/hubspot.svg" alt="" width="34" height="34" data-content-image="perspective.image.2">
+          <span data-content-text="perspective.text.7">HubSpot</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-hubspot"><strong>Custom CMS builds</strong><p>Develop custom HubSpot themes, templates, and modules with HubL and HubDB.</p></div>
+        <div class="toolkit-description" id="tool-copy-hubspot"><strong data-content-text="perspective.text.8">Custom CMS builds</strong><p data-content-text="perspective.text.9">Develop custom HubSpot themes, templates, and modules with HubL and HubDB.</p></div>
       </div>
       <div class="toolkit-option" style="--tool-color:#56b8e8;--tool-shift:27px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-wordpress" aria-describedby="tool-copy-wordpress">
         <label class="toolkit-tile" for="tool-wordpress">
-          <img src="images/tools/wordpress.svg" alt="" width="34" height="34">
-          <span>WordPress</span>
+          <img src="images/tools/wordpress.svg" alt="" width="34" height="34" data-content-image="perspective.image.3">
+          <span data-content-text="perspective.text.10">WordPress</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-wordpress"><strong>Editable websites</strong><p>Build and customize WordPress sites with content structures clients can maintain.</p></div>
+        <div class="toolkit-description" id="tool-copy-wordpress"><strong data-content-text="perspective.text.11">Editable websites</strong><p data-content-text="perspective.text.12">Build and customize WordPress sites with content structures clients can maintain.</p></div>
       </div>
       <div class="toolkit-option" style="--tool-color:#f7df50;--tool-shift:27px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-javascript" aria-describedby="tool-copy-javascript">
         <label class="toolkit-tile" for="tool-javascript">
-          <img src="images/tools/javascript.svg" alt="" width="34" height="34">
-          <span>JavaScript</span>
+          <img src="images/tools/javascript.svg" alt="" width="34" height="34" data-content-image="perspective.image.4">
+          <span data-content-text="perspective.text.13">JavaScript</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-javascript"><strong>Front-end interaction</strong><p>Build responsive interfaces, accessible controls, and scroll-driven motion.</p></div>
+        <div class="toolkit-description" id="tool-copy-javascript"><strong data-content-text="perspective.text.14">Front-end interaction</strong><p data-content-text="perspective.text.15">Build responsive interfaces, accessible controls, and scroll-driven motion.</p></div>
       </div>
       <div class="toolkit-option" style="--tool-color:#abdc70;--tool-shift:0px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-shopify" aria-describedby="tool-copy-shopify">
         <label class="toolkit-tile" for="tool-shopify">
-          <img src="images/tools/shopify.svg" alt="" width="34" height="34">
-          <span>Shopify</span>
+          <img src="images/tools/shopify.svg" alt="" width="34" height="34" data-content-image="perspective.image.5">
+          <span data-content-text="perspective.text.16">Shopify</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-shopify"><strong>Storefront development</strong><p>Customize storefront layouts and theme sections for online shops.</p></div>
+        <div class="toolkit-description" id="tool-copy-shopify"><strong data-content-text="perspective.text.17">Storefront development</strong><p data-content-text="perspective.text.18">Customize storefront layouts and theme sections for online shops.</p></div>
       </div>
       <div class="toolkit-option" style="--tool-color:#e7e1fd;--tool-shift:-27px">
         <input class="toolkit-choice" type="radio" name="toolkit-tool" id="tool-github" aria-describedby="tool-copy-github">
         <label class="toolkit-tile" for="tool-github">
-          <img src="images/tools/github.svg" alt="" width="34" height="34">
-          <span>GitHub</span>
+          <img src="images/tools/github.svg" alt="" width="34" height="34" data-content-image="perspective.image.6">
+          <span data-content-text="perspective.text.19">GitHub</span>
         </label>
-        <div class="toolkit-description" id="tool-copy-github"><strong>Version control</strong><p>Track and review source changes, and publish static builds with GitHub Pages.</p></div>
+        <div class="toolkit-description" id="tool-copy-github"><strong data-content-text="perspective.text.20">Version control</strong><p data-content-text="perspective.text.21">Track and review source changes, and publish static builds with GitHub Pages.</p></div>
       </div>
       </div>
     </fieldset>
@@ -140,69 +140,69 @@
 </section>
 <section class="work" id="work" data-progress aria-labelledby="work-title">
  <div class="work-pin">
-  <header class="section-head"><div><p class="eyebrow">HubSpot CMS / WordPress</p><h2 id="work-title" data-reveal>Selected work.</h2></div><div class="gallery-controls"><button type="button" data-step="-1" aria-label="Previous project">←</button><button type="button" data-step="1" aria-label="Next project">→</button></div></header>
+  <header class="section-head"><div><p class="eyebrow" data-content-text="work.text.1">HubSpot CMS / WordPress</p><h2 id="work-title" data-reveal data-content-text="work.text.2">Selected work.</h2></div><div class="gallery-controls"><button type="button" data-step="-1" aria-label="Previous project">←</button><button type="button" data-step="1" aria-label="Next project">→</button></div></header>
   <div class="gallery">
-   <article class="project"><button class="project-open" data-project="abcon" type="button"><div class="project-image abcon"><span aria-hidden="true">Abcon<br>Branding.</span></div><div class="project-meta"><h3>Abcon Branding</h3><span>WordPress</span></div></button></article>
-   <article class="project"><button class="project-open" data-project="expansion" type="button"><div class="project-image expansion"><span aria-hidden="true">Global<br>Expansion</span></div><div class="project-meta"><h3>Global Expansion</h3><span>HubSpot CMS</span></div></button></article>
-   <article class="project"><button class="project-open" data-project="velsera" type="button"><div class="project-image velsera"><span aria-hidden="true">Velsera</span></div><div class="project-meta"><h3>Velsera</h3><span>HubSpot CMS</span></div></button></article>
-   <article class="project"><button class="project-open" data-project="braintrust" type="button"><div class="project-image braintrust"><span aria-hidden="true">Braintrust</span></div><div class="project-meta"><h3>Braintrust</h3><span>HubSpot CMS</span></div></button></article>
+   <article class="project"><button class="project-open" data-project="abcon" type="button"><div class="project-image abcon"><span aria-hidden="true">Abcon<br>Branding.</span></div><div class="project-meta"><h3 data-content-text="work.text.3">Abcon Branding</h3><span data-content-text="work.text.4">WordPress</span></div></button></article>
+   <article class="project"><button class="project-open" data-project="expansion" type="button"><div class="project-image expansion"><span aria-hidden="true">Global<br>Expansion</span></div><div class="project-meta"><h3 data-content-text="work.text.5">Global Expansion</h3><span data-content-text="work.text.6">HubSpot CMS</span></div></button></article>
+   <article class="project"><button class="project-open" data-project="velsera" type="button"><div class="project-image velsera"><span aria-hidden="true">Velsera</span></div><div class="project-meta"><h3 data-content-text="work.text.7">Velsera</h3><span data-content-text="work.text.8">HubSpot CMS</span></div></button></article>
+   <article class="project"><button class="project-open" data-project="braintrust" type="button"><div class="project-image braintrust"><span aria-hidden="true">Braintrust</span></div><div class="project-meta"><h3 data-content-text="work.text.9">Braintrust</h3><span data-content-text="work.text.10">HubSpot CMS</span></div></button></article>
   </div>
   <div class="gallery-progress" aria-hidden="true"><span></span></div>
  </div>
 </section>
-<section class="project-directory" aria-labelledby="project-directory-title">
- <h2 id="project-directory-title" data-reveal>More live projects.</h2>
+<section class="project-directory" id="project-directory" aria-labelledby="project-directory-title">
+ <h2 id="project-directory-title" data-reveal data-content-text="project-directory.text.1">More live projects.</h2>
  <ul>
-  <li><a href="https://www.huntress.com/"><strong>Huntress</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.enterprisebot.ai/"><strong>Enterprise Bot</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.fortiumpartners.com/"><strong>Fortium Partners</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.resigrass.com/nl-be/home"><strong>Resigrass</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.robotel.com/"><strong>Robotel</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.ledgerbee.com/"><strong>LedgerBee</strong><span>HubSpot CMS</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://treeringfloors.com/"><strong>Tree Ring Floors</strong><span>WordPress</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://mesonglobal.in/"><strong>Meson Global Institute</strong><span>WordPress</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.webdew.com/"><strong>Webdew</strong><span>WordPress</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://www.suremortgages.ca/"><strong>Sure Mortgages</strong><span>WordPress</span><span class="project-link-label">Visit site</span></a></li>
-  <li><a href="https://buildmaxllc.com/home/"><strong>Buildmax LLC</strong><span>WordPress</span><span class="project-link-label">Visit site</span></a></li>
+  <li><a href="https://www.huntress.com/" data-content-link="project-directory.link.1"><strong data-content-text="project-directory.text.2">Huntress</strong><span data-content-text="project-directory.text.3">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.4">Visit site</span></a></li>
+  <li><a href="https://www.enterprisebot.ai/" data-content-link="project-directory.link.2"><strong data-content-text="project-directory.text.5">Enterprise Bot</strong><span data-content-text="project-directory.text.6">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.7">Visit site</span></a></li>
+  <li><a href="https://www.fortiumpartners.com/" data-content-link="project-directory.link.3"><strong data-content-text="project-directory.text.8">Fortium Partners</strong><span data-content-text="project-directory.text.9">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.10">Visit site</span></a></li>
+  <li><a href="https://www.resigrass.com/nl-be/home" data-content-link="project-directory.link.4"><strong data-content-text="project-directory.text.11">Resigrass</strong><span data-content-text="project-directory.text.12">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.13">Visit site</span></a></li>
+  <li><a href="https://www.robotel.com/" data-content-link="project-directory.link.5"><strong data-content-text="project-directory.text.14">Robotel</strong><span data-content-text="project-directory.text.15">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.16">Visit site</span></a></li>
+  <li><a href="https://www.ledgerbee.com/" data-content-link="project-directory.link.6"><strong data-content-text="project-directory.text.17">LedgerBee</strong><span data-content-text="project-directory.text.18">HubSpot CMS</span><span class="project-link-label" data-content-text="project-directory.text.19">Visit site</span></a></li>
+  <li><a href="https://treeringfloors.com/" data-content-link="project-directory.link.7"><strong data-content-text="project-directory.text.20">Tree Ring Floors</strong><span data-content-text="project-directory.text.21">WordPress</span><span class="project-link-label" data-content-text="project-directory.text.22">Visit site</span></a></li>
+  <li><a href="https://mesonglobal.in/" data-content-link="project-directory.link.8"><strong data-content-text="project-directory.text.23">Meson Global Institute</strong><span data-content-text="project-directory.text.24">WordPress</span><span class="project-link-label" data-content-text="project-directory.text.25">Visit site</span></a></li>
+  <li><a href="https://www.webdew.com/" data-content-link="project-directory.link.9"><strong data-content-text="project-directory.text.26">Webdew</strong><span data-content-text="project-directory.text.27">WordPress</span><span class="project-link-label" data-content-text="project-directory.text.28">Visit site</span></a></li>
+  <li><a href="https://www.suremortgages.ca/" data-content-link="project-directory.link.10"><strong data-content-text="project-directory.text.29">Sure Mortgages</strong><span data-content-text="project-directory.text.30">WordPress</span><span class="project-link-label" data-content-text="project-directory.text.31">Visit site</span></a></li>
+  <li><a href="https://buildmaxllc.com/home/" data-content-link="project-directory.link.11"><strong data-content-text="project-directory.text.32">Buildmax LLC</strong><span data-content-text="project-directory.text.33">WordPress</span><span class="project-link-label" data-content-text="project-directory.text.34">Visit site</span></a></li>
  </ul>
 </section>
 <section class="method" id="process">
- <header class="section-head"><div><p class="eyebrow">Expertise</p><h2 data-reveal>What I can <em>build.</em></h2></div></header>
+ <header class="section-head"><div><p class="eyebrow" data-content-text="process.text.1">Expertise</p><h2 data-reveal>What I can <em data-content-text="process.text.2">build.</em></h2></div></header>
  <div class="stack">
-  <article data-stack style="--index:0"><span class="eyebrow">HubSpot CMS</span><h3>Custom CMS builds.</h3><p>Custom themes, modules, and templates with HubL and HubDB, including HubSpot Marketplace development.</p><div class="shape orbit" aria-hidden="true"></div></article>
-  <article data-stack style="--index:1"><span class="eyebrow">Front-end</span><h3>Responsive by design.</h3><p>Translate designs into accessible interfaces with HTML, CSS, JavaScript, and scroll-driven motion.</p><div class="shape fold" aria-hidden="true"></div></article>
-  <article data-stack style="--index:2"><span class="eyebrow">Performance</span><h3>Faster pages.</h3><p>Optimize page performance while keeping components reusable and easy for content teams to edit.</p><div class="shape ripple" aria-hidden="true"></div></article>
+  <article data-stack style="--index:0"><span class="eyebrow" data-content-text="process.text.3">HubSpot CMS</span><h3 data-content-text="process.text.4">Custom CMS builds.</h3><p data-content-text="process.text.5">Custom themes, modules, and templates with HubL and HubDB, including HubSpot Marketplace development.</p><div class="shape orbit" aria-hidden="true"></div></article>
+  <article data-stack style="--index:1"><span class="eyebrow" data-content-text="process.text.6">Front-end</span><h3 data-content-text="process.text.7">Responsive by design.</h3><p data-content-text="process.text.8">Translate designs into accessible interfaces with HTML, CSS, JavaScript, and scroll-driven motion.</p><div class="shape fold" aria-hidden="true"></div></article>
+  <article data-stack style="--index:2"><span class="eyebrow" data-content-text="process.text.9">Performance</span><h3 data-content-text="process.text.10">Faster pages.</h3><p data-content-text="process.text.11">Optimize page performance while keeping components reusable and easy for content teams to edit.</p><div class="shape ripple" aria-hidden="true"></div></article>
  </div>
 </section>
 <div class="marquee" data-progress aria-hidden="true"><div>HUBL <i>✳</i> HUBDB <i>✳</i> JAVASCRIPT <i>✳</i> HUBL <i>✳</i> HUBDB <i>✳</i> JAVASCRIPT <i>✳</i></div><div>JAVASCRIPT <i>✳</i> HUBDB <i>✳</i> HUBL <i>✳</i> JAVASCRIPT <i>✳</i> HUBDB <i>✳</i> HUBL <i>✳</i></div></div>
 <section class="experience" id="experience" aria-labelledby="experience-title">
  <div class="experience-pin">
-  <p class="eyebrow">Experience</p><h2 id="experience-title" data-reveal>My journey <em>so far.</em></h2>
+  <p class="eyebrow" data-content-text="experience.text.1">Experience</p><h2 id="experience-title" data-reveal>My journey <em data-content-text="experience.text.2">so far.</em></h2>
   <ul class="experience-track">
-  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/straight-growth.svg" width="217" height="30" alt="" loading="lazy" decoding="async"></div><strong>Straight Growth</strong></div><span>HubSpot CMS Team Lead</span><time datetime="2025">2025–present</time></li>
-  <li data-reveal><div class="employer"><strong>Growmeda</strong></div><span>HubSpot CMS Developer</span><time datetime="2024">2024–2025</time></li>
-  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/nidish.webp" width="256" height="80" alt="" loading="lazy" decoding="async"></div><strong>Nidish LLC</strong></div><span>HubSpot CMS Developer</span><time datetime="2024">2024</time></li>
-  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/webdew.svg" width="292" height="66" alt="" loading="lazy" decoding="async"></div><strong>Webdew</strong></div><span>Frontend Developer</span><time datetime="2023">2023–2024</time></li>
-  <li data-reveal><div class="employer"><div class="employer-logo employer-logo--dark"><img src="images/employers/wx.svg" width="56" height="33" alt="" loading="lazy" decoding="async"></div><strong>WX Digital Agency</strong></div><span>HubSpot Developer</span><time datetime="2022">2022–2023</time></li>
-  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/limenzy.svg" width="221" height="43" alt="" loading="lazy" decoding="async"></div><strong>Limenzy Technologies</strong></div><span>HubSpot Developer</span><time datetime="2021">2021–2023</time></li>
+  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/straight-growth.svg" width="217" height="30" alt="" loading="lazy" decoding="async" data-content-image="experience.image.1"></div><strong data-content-text="experience.text.3">Straight Growth</strong></div><span data-content-text="experience.text.4">HubSpot CMS Team Lead</span><time datetime="2025" data-content-text="experience.text.5">2025–present</time></li>
+  <li data-reveal><div class="employer"><strong data-content-text="experience.text.6">Growmeda</strong></div><span data-content-text="experience.text.7">HubSpot CMS Developer</span><time datetime="2024" data-content-text="experience.text.8">2024–2025</time></li>
+  <li data-reveal><div class="employer"><div class="employer-logo employer-logo--dark"><img src="images/employers/nidish.webp" width="256" height="80" alt="" loading="lazy" decoding="async" data-content-image="experience.image.2"></div><strong data-content-text="experience.text.9">Nidish LLC</strong></div><span data-content-text="experience.text.10">HubSpot CMS Developer</span><time datetime="2024" data-content-text="experience.text.11">2024</time></li>
+  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/webdew.svg" width="292" height="66" alt="" loading="lazy" decoding="async" data-content-image="experience.image.3"></div><strong data-content-text="experience.text.12">Webdew</strong></div><span data-content-text="experience.text.13">Frontend Developer</span><time datetime="2023" data-content-text="experience.text.14">2023–2024</time></li>
+  <li data-reveal><div class="employer"><div class="employer-logo employer-logo--dark"><img src="images/employers/wx.svg" width="56" height="33" alt="" loading="lazy" decoding="async" data-content-image="experience.image.4"></div><strong data-content-text="experience.text.15">WX Digital Agency</strong></div><span data-content-text="experience.text.16">HubSpot Developer</span><time datetime="2022" data-content-text="experience.text.17">2022–2023</time></li>
+  <li data-reveal><div class="employer"><div class="employer-logo"><img src="images/employers/limenzy.svg" width="221" height="43" alt="" loading="lazy" decoding="async" data-content-image="experience.image.5"></div><strong data-content-text="experience.text.18">Limenzy Technologies</strong></div><span data-content-text="experience.text.19">HubSpot Developer</span><time datetime="2021" data-content-text="experience.text.20">2021–2023</time></li>
  </ul>
-  <div class="experience-progress" aria-hidden="true"></div>
+
  </div>
 </section>
 <section class="credentials" id="credentials" aria-labelledby="credentials-title">
-  <header class="section-head"><div><p class="eyebrow">Training</p><h2 id="credentials-title" data-reveal>HubSpot Academy.</h2></div></header>
+  <header class="section-head"><div><p class="eyebrow" data-content-text="credentials.text.1">Training</p><h2 id="credentials-title" data-reveal data-content-text="credentials.text.2">HubSpot Academy.</h2></div></header>
   <ul class="credential-list">
-    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy"><div><h3>CMS for Developers II: Best Practices</h3><p>Earned <time datetime="2024-07">July 2024</time></p></div></li>
-    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy"><div><h3>CMS for Developers</h3><p>Earned <time datetime="2023-08">August 2023</time></p></div></li>
-    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy"><div><h3>Content Marketing</h3><p>Earned <time datetime="2023-07">July 2023</time></p></div></li>
+    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy" data-content-image="credentials.image.1"><div><h3 data-content-text="credentials.text.3">CMS for Developers II: Best Practices</h3><p data-content-text="credentials.text.4" data-content-leading>Earned <time datetime="2024-07" data-content-text="credentials.text.5">July 2024</time></p></div></li>
+    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy" data-content-image="credentials.image.2"><div><h3 data-content-text="credentials.text.6">CMS for Developers</h3><p data-content-text="credentials.text.7" data-content-leading>Earned <time datetime="2023-08" data-content-text="credentials.text.8">August 2023</time></p></div></li>
+    <li data-reveal><img src="images/tools/hubspot.svg" alt="" width="42" height="42" loading="lazy" data-content-image="credentials.image.3"><div><h3 data-content-text="credentials.text.9">Content Marketing</h3><p data-content-text="credentials.text.10" data-content-leading>Earned <time datetime="2023-07" data-content-text="credentials.text.11">July 2023</time></p></div></li>
   </ul>
   <div class="credential-footer">
-    <p>B.Tech in Computer Science and Engineering · AWH Engineering College, 2021</p>
-    <a class="editorial-link" href="https://www.linkedin.com/in/anhar-kp/">View LinkedIn profile</a>
+    <p data-content-text="credentials.text.12">B.Tech in Computer Science and Engineering · AWH Engineering College, 2021</p>
+    <a class="editorial-link" href="https://www.linkedin.com/in/anhar-kp/" data-content-link="credentials.link.1">View LinkedIn profile</a>
   </div>
 </section>
 <section class="contact" id="contact" data-progress>
- <p class="eyebrow">Contact</p><h2 data-reveal>Let’s talk<br><em>about your project.</em></h2>
+ <p class="eyebrow" data-content-text="contact.text.1">Contact</p><h2 data-reveal>Let’s talk<br><em data-content-text="contact.text.2">about your project.</em></h2>
  <form class="inquiry-form" id="inquiry-form" aria-describedby="inquiry-instructions" data-endpoint="https://anhar-portfolio-intake.widebean3.chatgpt.site/collect" method="post">
   <h3>Project inquiry</h3>
   <p id="inquiry-instructions">Online submissions are temporarily unavailable. You can still contact me using the links below.</p>
@@ -227,30 +227,30 @@
   <button class="pill" type="submit" disabled>Send inquiry</button>
   <p class="inquiry-status" role="status"></p>
  </form>
- <a class="pill" href="mailto:kpanhar6@gmail.com">Email me</a> <a class="pill" href="https://www.linkedin.com/in/anhar-kp">LinkedIn</a> <a class="pill" href="https://github.com/anharkp6">GitHub</a>
+ <a class="pill" href="mailto:kpanhar6@gmail.com" data-content-link="contact.link.1">Email me</a> <a class="pill" href="https://www.linkedin.com/in/anhar-kp" data-content-link="contact.link.2">LinkedIn</a> <a class="pill" href="https://github.com/anharkp6" data-content-link="contact.link.3">GitHub</a>
  <p class="traffic-preferences" hidden><label><input type="checkbox"> Share anonymous visit statistics</label></p>
- <footer><span>ANHAR K P / PORTFOLIO</span><a href="#top">Back to top ↑</a></footer>
+ <footer><span data-content-text="contact.text.3">ANHAR K P / PORTFOLIO</span><a href="#top" data-content-link="contact.link.4">Back to top ↑</a></footer>
  <div class="footer-mark" aria-hidden="true">anhar.</div>
 </section>
 </main>
 <dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title">
   <div class="menu-shell">
     <header class="menu-head">
-      <h2 id="site-menu-title">Explore the portfolio</h2>
+      <h2 id="site-menu-title" data-content-text="site-menu.text.1">Explore the portfolio</h2>
       <button class="menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
     </header>
     <nav class="menu-links" aria-label="Main navigation">
-      <a href="#top">Home</a>
-      <a href="#about">My story</a>
-      <a href="#perspective">Toolkit</a>
-      <a href="#work">Selected work</a>
-      <a href="#experience">Experience</a>
-      <a href="#credentials">Certifications</a>
-      <a href="#contact">Contact</a>
+      <a href="#top" data-content-link="site-menu.link.1">Home</a>
+      <a href="#about" data-content-link="site-menu.link.2">My story</a>
+      <a href="#perspective" data-content-link="site-menu.link.3">Toolkit</a>
+      <a href="#work" data-content-link="site-menu.link.4">Selected work</a>
+      <a href="#experience" data-content-link="site-menu.link.5">Experience</a>
+      <a href="#credentials" data-content-link="site-menu.link.6">Certifications</a>
+      <a href="#contact" data-content-link="site-menu.link.7">Contact</a>
     </nav>
     <figure class="menu-image">
-      <img data-src="images/anhar-menu.webp" alt="Illustration of Anhar working at a laptop" width="720" height="720" decoding="async">
-      <figcaption>Anhar K P <span>Web developer · Kerala, India</span></figcaption>
+      <img data-src="images/anhar-menu.webp" alt="Illustration of Anhar working at a laptop" width="720" height="720" decoding="async" data-content-image="site-menu.image.1" data-content-alt="site-menu.alt.1">
+      <figcaption>Anhar K P <span data-content-text="site-menu.text.2">Web developer · Kerala, India</span></figcaption>
     </figure>
   </div>
 </dialog>

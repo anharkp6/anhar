@@ -4,11 +4,18 @@
   const links = [...menu.querySelectorAll(".menu-links a")];
   const image = menu.querySelector("img[data-src]");
 
+  function destination(link) {
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return null;
+    return document.getElementById(url.hash.slice(1));
+  }
+
   function markCurrent() {
     const threshold = innerHeight * .37;
     let current = links[0];
     for (const link of links) {
-      if (document.querySelector(link.hash).getBoundingClientRect().top <= threshold) current = link;
+      const section = destination(link);
+      if (section && section.getBoundingClientRect().top <= threshold) current = link;
       link.removeAttribute("aria-current");
     }
     current.setAttribute("aria-current", "location");
@@ -32,9 +39,10 @@
   });
   for (const link of links) {
     link.addEventListener("click", (event) => {
+      const section = destination(link);
+      if (!section) return;
       event.preventDefault();
       menu.close();
-      const section = document.querySelector(link.hash);
       if (location.hash !== link.hash) history.pushState(null, "", link.hash);
       section.setAttribute("tabindex", "-1");
       section.focus({ preventScroll: true });
