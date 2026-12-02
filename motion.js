@@ -18,10 +18,14 @@ const buttons = all(".project-open");
 const stackSection = select(".stack");
 const stack = all("[data-stack]");
 const hero = select(".hero");
+const story = select(".story-grid");
+const experience = select(".experience");
+const experienceTrack = select(".experience-track");
 const marquee = select(".marquee");
 const footer = select(".footer-mark");
 const dialog = select("#project-dialog");
 let travel = 0;
+let experienceTravel = 0;
 let frame = 0;
 let opener;
 
@@ -42,6 +46,20 @@ function draw() {
   const heroProgress = clamp(-hero.getBoundingClientRect().top / height);
   set(hero, "--hero-shift", `${heroProgress * 34}px`);
   set(hero, "--hero-scale", 1.04 + heroProgress * .09);
+
+  if (desktop.matches) {
+    const storyRect = story.getBoundingClientRect();
+    if (storyRect.bottom >= 0 && storyRect.top < height) {
+      const distance = Math.max(1, storyRect.height - height * .3);
+      set(story, "--story-progress", clamp((height * .45 - storyRect.top) / distance));
+    }
+  }
+
+  if (experienceTravel) {
+    const progress = clamp(-experience.getBoundingClientRect().top / experienceTravel);
+    set(experience, "--experience-progress", progress);
+    set(experience, "--experience-shift", `${-progress * experienceTravel}px`);
+  }
 
   const workRect = work.getBoundingClientRect();
   const progress = desktop.matches ? clamp(-workRect.top / Math.max(1, travel)) : 1;
@@ -83,8 +101,11 @@ function sizeGallery() {
   const edge = parseFloat(getComputedStyle(pin).paddingRight);
   travel = desktop.matches ? Math.max(0, gallery.offsetWidth - pin.clientWidth + edge * 2) : 0;
   set(work, "--travel", `${travel}px`);
+  const experienceEdge = parseFloat(getComputedStyle(experience).paddingLeft);
+  experienceTravel = desktop.matches ? Math.max(0, experienceTrack.offsetWidth - experience.clientWidth + experienceEdge * 2) : 0;
+  set(experience, "--experience-travel", `${experienceTravel}px`);
   if (reduced.matches) {
-    [work, hero, marquee, footer, ...stack, ...projects].forEach((element) => {
+    [work, hero, story, experience, marquee, footer, ...stack, ...projects].forEach((element) => {
       [...element.style].filter((property) => property.startsWith("--") && property !== "--index").forEach((property) => element.style.removeProperty(property));
     });
   }
