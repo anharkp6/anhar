@@ -7,8 +7,9 @@ const worker = new URL("./worker/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, worker), "utf8");
 const base = publicUrl();
 mkdirSync(new URL("hubspot-cms-development/", target), { recursive: true });
+mkdirSync(new URL("projects/", target), { recursive: true });
 
-for (const entry of ["index.html", "hubspot-cms-development/index.html", "style.css", "motion.js", "navigation.js", "chat.js", "contact.js", "content.js", "sitemap.xml", "fonts", "images"]) {
+for (const entry of ["index.html", "hubspot-cms-development/index.html", "projects/index.html", "projects.js", "style.css", "motion.js", "navigation.js", "chat.js", "contact.js", "content.js", "sitemap.xml", "fonts", "images"]) {
   const source = new URL(entry, root);
   const output = new URL(entry, target);
   if (entry.endsWith(".html") || entry === "sitemap.xml" || entry === "content.js") {

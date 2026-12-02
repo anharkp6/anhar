@@ -161,6 +161,9 @@ const server = createServer(async (req, res) => {
     if (["/hubspot-cms-development", "/hubspot-cms-development/index.html"].includes(path)) {
       return reply(res, 301, "", { Location: "/hubspot-cms-development/" + url.search });
     }
+    if (["/projects", "/projects/index.html"].includes(path)) {
+      return reply(res, 301, "", { Location: "/projects/" + url.search });
+    }
     const filename = path.endsWith("/") ? decodeURIComponent(path.slice(1)) + "index.html" : decodeURIComponent(path.slice(1));
     const file = resolve(root, filename);
     const type = mime.get(extname(file));
