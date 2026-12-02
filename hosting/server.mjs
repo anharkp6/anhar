@@ -158,7 +158,10 @@ const server = createServer(async (req, res) => {
     }
     if (req.method !== "GET" && req.method !== "HEAD") return reply(res, 405, "Method not allowed");
     if (path === "/index.html") return reply(res, 301, "", { Location: "/" });
-    const filename = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
+    if (["/hubspot-cms-development", "/hubspot-cms-development/index.html"].includes(path)) {
+      return reply(res, 301, "", { Location: "/hubspot-cms-development/" + url.search });
+    }
+    const filename = path.endsWith("/") ? decodeURIComponent(path.slice(1)) + "index.html" : decodeURIComponent(path.slice(1));
     const file = resolve(root, filename);
     const type = mime.get(extname(file));
     if (!file.startsWith(root.endsWith(sep) ? root : root + sep) || !type ||

@@ -13,13 +13,22 @@ const work = select(".work");
 const gallery = select(".gallery");
 const projects = all(".project");
 const buttons = all(".project-open");
-const hero = select(".hero");
-const story = select(".story-grid");
 const marquee = select(".marquee");
 const footer = select(".footer-mark");
 const dialog = select("#project-dialog");
 let frame = 0;
 let opener;
+const hero = select(".hero");
+const scenes = all("[data-scroll-scene]");
+const nearbyScenes = new Set();
+const sceneObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) nearbyScenes.add(entry.target);
+    else nearbyScenes.delete(entry.target);
+  }
+  schedule();
+}, { rootMargin: "20% 0px" });
+scenes.forEach((scene) => sceneObserver.observe(scene));
 
 const reveal = new IntersectionObserver((entries, observer) => {
   for (const entry of entries) {
@@ -35,14 +44,21 @@ function draw() {
   if (reduced.matches) return;
 
   const height = innerHeight;
-  const heroProgress = clamp(-hero.getBoundingClientRect().top / height);
-  set(hero, "--hero-shift", `${heroProgress * 34}px`);
-  set(hero, "--hero-scale", 1.04 + heroProgress * .09);
-
-  const storyRect = story.getBoundingClientRect();
-  if (storyRect.bottom >= 0 && storyRect.top < height) {
-    const distance = Math.max(1, storyRect.height);
-    set(story, "--story-progress", clamp((height * .65 - storyRect.top) / distance));
+  const distance = Math.min(110, height * .14);
+  const positions = [...nearbyScenes].map((scene) => {
+    const rect = scene.getBoundingClientRect();
+    const lead = scene.dataset.scrollScene === "lead";
+    const progress = lead
+      ? clamp(-hero.getBoundingClientRect().top / height)
+      : clamp((height - rect.top) / (height + rect.height));
+    const direction = scene.dataset.scrollScene === "reverse" ? -1 : 1;
+    const span = scene.matches(".story-photo, .project-image") ? Math.min(distance, rect.height * .21) : distance;
+    const offset = lead ? progress * distance : (progress - .5) * span * direction;
+    return { scene, offset, progress };
+  });
+  for (const { scene, offset, progress } of positions) {
+    set(scene, "--scene-y", `${offset.toFixed(1)}px`);
+    set(scene, "--scene-position", progress.toFixed(3));
   }
 
   const tape = 1 - clamp(marquee.getBoundingClientRect().top / height);
@@ -64,7 +80,7 @@ function galleryPosition() {
 
 function resetMotion() {
   if (reduced.matches) {
-    for (const element of [hero, story, marquee, footer]) {
+    for (const element of [...scenes, marquee, footer]) {
       [...element.style].filter((property) => property.startsWith("--")).forEach((property) => element.style.removeProperty(property));
     }
   }
