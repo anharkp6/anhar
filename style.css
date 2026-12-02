@@ -771,3 +771,58 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
 @media (max-width: 640px) {
   .directory-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.projects-page {
+  --directory-ink: #182849;
+  --directory-rule: #18284935;
+  background: #edf1f6;
+  color: var(--directory-ink);
+}
+.projects-page .service-nav, .projects-page .service-footer { border-color: var(--directory-rule); }
+.projects-page .service-nav-contact { border-color: var(--directory-rule); }
+.projects-page .service-nav .wordmark span,
+.projects-page .service-nav a:hover,
+.projects-page .service-footer a:hover { color: #9b3c26; }
+.directory-main { max-width: 100rem; margin-inline: auto; }
+.directory-heading h1 em { color: #9b3c26; }
+.directory-heading p, .directory-filter p, .directory-caption span { color: #485876; }
+.directory-filter:not([hidden]) {
+  border-block: 1px solid var(--directory-rule);
+  padding-block: .85rem;
+}
+.directory-filter select {
+  background: #fff;
+  border-color: var(--directory-rule);
+}
+.directory-filter p { margin-inline-start: auto; }
+.directory-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem);
+}
+.directory-card a {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--directory-rule);
+}
+.directory-card a:hover, .directory-card a:focus-visible { border-color: #9b3c26; }
+.directory-card .site-screenshot {
+  border: 1px solid var(--directory-rule);
+  border-radius: .45rem;
+  background: #dce4ef;
+}
+.directory-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .3rem .75rem;
+  padding: .85rem 0 1rem;
+}
+.directory-caption p { grid-column: 1 / -1; color: #923925; margin: 0; }
+.directory-caption h2 { font-size: clamp(1.9rem, 3.3vw, 3.15rem); }
+.directory-caption span { margin: 0; }
+.service-footer { flex-wrap: wrap; gap: .75rem 1rem; }
+.service-footer .traffic-preferences { margin: 0; font-size: .875rem; }
+@media (max-width: 640px) {
+  .directory-grid { grid-template-columns: minmax(0, 1fr); }
+  .directory-filter p { margin-inline-start: 0; }
+}

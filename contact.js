@@ -1,17 +1,13 @@
 {
   const form = document.querySelector("#inquiry-form");
-  const endpoint = form.dataset.endpoint;
+  const preferences = document.querySelector(".traffic-preferences");
+  const endpoint = form?.dataset.endpoint || preferences?.dataset.endpoint;
 
-  if (endpoint) {
-    const button = form.querySelector("button");
-    const status = form.querySelector(".inquiry-status");
-    const preferences = document.querySelector(".traffic-preferences");
+  if (endpoint && preferences) {
     const consent = preferences.querySelector("input");
     const consentKey = "portfolio-traffic-consent";
     const sessionKey = "portfolio-visit";
     const sessionWindow = 30 * 60 * 1000;
-    const campaign = new URLSearchParams(location.search);
-    let inquiryId = crypto.randomUUID();
     let visit;
 
     const read = (key) => {
@@ -79,35 +75,41 @@
     }, 30000);
     if (consent.checked) startVisit();
 
-    form.querySelector("fieldset").disabled = false;
-    button.disabled = false;
-    document.querySelector("#inquiry-instructions").textContent =
-      "Tell me about your project. I’ll use your details to respond to your inquiry.";
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const fields = new FormData(form);
-      fields.set("kind", "inquiry");
-      fields.set("id", inquiryId);
-      fields.set("view", visit?.id || "");
-      fields.set("source", campaign.get("utm_source") || form.dataset.inquirySource || "");
-      fields.set("medium", campaign.get("utm_medium") || (form.dataset.inquirySource ? "chat" : ""));
-      fields.set("campaign", campaign.get("utm_campaign") || "");
-      button.disabled = true;
-      status.textContent = "Sending…";
-      try {
-        const response = await post(fields, { signal: AbortSignal.timeout(15000) });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error("Submission not confirmed");
-        inquiryId = crypto.randomUUID();
-        recordVisit();
-        form.reset();
-        delete form.dataset.inquirySource;
-        status.textContent = "Thanks. Your inquiry was received.";
-      } catch {
-        status.textContent = "We couldn’t confirm delivery. Try again or use the contact links below.";
-      } finally {
-        button.disabled = false;
-      }
-    });
+    if (form) {
+      const button = form.querySelector("button");
+      const status = form.querySelector(".inquiry-status");
+      const campaign = new URLSearchParams(location.search);
+      let inquiryId = crypto.randomUUID();
+      form.querySelector("fieldset").disabled = false;
+      button.disabled = false;
+      document.querySelector("#inquiry-instructions").textContent =
+        "Tell me about your project. I’ll use your details to respond to your inquiry.";
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        fields.set("kind", "inquiry");
+        fields.set("id", inquiryId);
+        fields.set("view", visit?.id || "");
+        fields.set("source", campaign.get("utm_source") || form.dataset.inquirySource || "");
+        fields.set("medium", campaign.get("utm_medium") || (form.dataset.inquirySource ? "chat" : ""));
+        fields.set("campaign", campaign.get("utm_campaign") || "");
+        button.disabled = true;
+        status.textContent = "Sending…";
+        try {
+          const response = await post(fields, { signal: AbortSignal.timeout(15000) });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error("Submission not confirmed");
+          inquiryId = crypto.randomUUID();
+          recordVisit();
+          form.reset();
+          delete form.dataset.inquirySource;
+          status.textContent = "Thanks. Your inquiry was received.";
+        } catch {
+          status.textContent = "We couldn’t confirm delivery. Try again or use the contact links below.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
   }
 }
