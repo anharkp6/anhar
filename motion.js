@@ -15,7 +15,6 @@ const buttons = all(".project-open");
 const stack = all("[data-stack]");
 const hero = select(".hero");
 const marquee = select(".marquee");
-const portrait = select(".portrait");
 const footer = select(".footer-mark");
 const dialog = select("#project-dialog");
 let travel = 0;
@@ -37,8 +36,8 @@ function draw() {
 
   const height = innerHeight;
   const heroProgress = clamp(-hero.getBoundingClientRect().top / height);
-  set(hero, "--hero-shift", `${heroProgress * 115}px`);
-  set(hero, "--hero-scale", 1.06 + heroProgress * .16);
+  set(hero, "--hero-shift", `${heroProgress * 34}px`);
+  set(hero, "--hero-scale", 1.04 + heroProgress * .09);
 
   const progress = desktop.matches ? clamp(-work.getBoundingClientRect().top / Math.max(1, travel)) : 1;
   set(work, "--gallery-shift", `${-progress * travel}px`);
@@ -66,10 +65,6 @@ function draw() {
   set(marquee, "--marquee-left", `${-4 - tape * 18}vw`);
   set(marquee, "--marquee-right", `${-23 + tape * 19}vw`);
 
-  const imageProgress = clamp((height - portrait.getBoundingClientRect().top) / (height * .75));
-  set(portrait, "--portrait-inset", `${(1 - imageProgress) * 15}%`);
-  set(portrait, "--portrait-zoom", 1 + (1 - imageProgress) * .18);
-
   const closing = clamp((height - footer.getBoundingClientRect().top) / Math.max(1, footer.offsetHeight * .8));
   set(footer, "--footer-inset", `${(1 - closing) * 98}%`);
 }
@@ -83,7 +78,7 @@ function sizeGallery() {
   travel = desktop.matches ? Math.max(0, gallery.offsetWidth - pin.clientWidth + edge * 2) : 0;
   set(work, "--travel", `${travel}px`);
   if (reduced.matches) {
-    [work, hero, marquee, portrait, footer, ...stack, ...projects].forEach((element) => {
+    [work, hero, marquee, footer, ...stack, ...projects].forEach((element) => {
       [...element.style].filter((property) => property.startsWith("--") && property !== "--index").forEach((property) => element.style.removeProperty(property));
     });
   }
