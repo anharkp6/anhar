@@ -711,7 +711,7 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   }
 }
 @keyframes service-rise {
-  from { transform: translateY(2.25rem); }
+  from { transform: translateY(1rem); }
   to { transform: translateY(0); }
 }
 @keyframes service-image-drift {
