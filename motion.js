@@ -113,7 +113,10 @@ buttons.forEach((button) => {
     const title = button.querySelector("h3").textContent;
     const art = select(".dialog-art");
     art.className = `dialog-art ${button.dataset.project}`;
-    art.textContent = title;
+    const preview = button.querySelector(".project-image img").cloneNode();
+    preview.sizes = "(max-width: 760px) 90vw, 620px";
+    preview.loading = "eager";
+    art.replaceChildren(preview);
     select(".dialog-copy .eyebrow").textContent = platform;
     select("#dialog-title").textContent = title;
     select(".dialog-summary").textContent = summary;

@@ -527,6 +527,10 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   padding: .25rem .25rem .7rem;
 }
 .gallery .project { flex: 0 0 min(52vw, 42rem); scroll-snap-align: start; }
+.gallery .project-image { height: auto; aspect-ratio: 760 / 451; background: #eef0f3; }
+.gallery .project-image::before { content: none; }
+.gallery .project-image img { position: absolute; inset: 0; }
+.dialog-art:has(img) { height: auto; aspect-ratio: 760 / 451; }
 .stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stack article { min-height: 20rem; padding: clamp(1.2rem, 3vw, 3rem); }
 .stack h3 { font-size: clamp(2.4rem, 4.2vw, 4.5rem); }
@@ -565,11 +569,8 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   .js .story-photo img {
     transform: translate3d(0, var(--scene-y, 0px), 0) scale(1.25);
   }
-  .js .project-image::before {
-    transform: translate3d(0, calc(var(--scene-y, 0px) * -.8), 0) scale(1.22);
-  }
-  .js .project-image span {
-    transform: translate3d(0, calc(var(--scene-y, 0px) * .65), 0);
+  .js .project-image img {
+    transform: translate3d(0, calc(var(--scene-y, 0px) * .18), 0) scale(1.05);
   }
   .js .stack .shape {
     transform: translate3d(0, calc(var(--scene-y, 0px) * -.85), 0) rotate(calc(-32deg + var(--scene-position, .5) * 83deg));
