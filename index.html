@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Anhar K P is the HubSpot CMS Team Lead at Straight Growth, building custom themes, modules, and responsive websites.">
 <title>Anhar K P — HubSpot CMS Team Lead</title>
+<meta name="theme-color" content="#f1f4fa">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="motion.js" defer></script>
 <script src="contact.js" defer></script>
 <script src="toolkit.js" defer></script>
 <script src="chat.js" defer></script>
+<script src="navigation.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="wordmark" href="#top" aria-label="Anhar, back to top">anhar<span>.</span></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a class="contact-link" href="#contact">Contact</a></nav>
+  <nav class="nav-quick" aria-label="Quick links"><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" hidden>
+    Menu <span class="menu-bars" aria-hidden="true"></span>
+  </button>
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -27,7 +34,7 @@
     <div class="hero-actions"><a href="#work">View selected work</a><a href="#about">Get to know me</a></div>
   </div>
   <figure class="hero-portrait">
-    <div class="hero-art"><img src="images/anhar-headshot.webp" alt="Anhar K P smiling" width="941" height="1672" fetchpriority="high" decoding="async"></div>
+    <div class="hero-art"><img src="images/anhar-blue-900.webp" srcset="images/anhar-blue-480.webp 480w, images/anhar-blue-900.webp 900w" sizes="(max-width: 760px) 92vw, 42vw" alt="Anhar K P standing in a light blue shirt" width="900" height="900" fetchpriority="high" decoding="async"></div>
   </figure>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
@@ -39,7 +46,7 @@
     <p>Today I lead the HubSpot CMS team at Straight Growth. I still bring that business perspective to the work. I think about who will use a website, who will maintain it, and what they need it to do.</p>
     <a class="editorial-link" href="#experience">Explore my experience</a>
   </div>
-  <div class="about-image" aria-hidden="true"><img src="images/hero.webp" alt="" width="1536" height="1024" loading="lazy"></div>
+  <div class="about-image"><img src="images/developer-workspace.webp" alt="Laptop and desktop monitor in a developer workspace" width="900" height="599" loading="lazy" decoding="async"></div>
 </section>
 <section class="toolkit" id="perspective" aria-labelledby="toolkit-title">
   <div class="toolkit-stage">
@@ -186,6 +193,26 @@
  <div class="footer-mark" aria-hidden="true">anhar.</div>
 </section>
 </main>
+<dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title">
+  <div class="menu-shell">
+    <header class="menu-head">
+      <h2 id="site-menu-title">Explore the portfolio</h2>
+      <button class="menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <nav class="menu-links" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#about">My story</a>
+      <a href="#perspective">Toolkit</a>
+      <a href="#work">Selected work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <figure class="menu-image">
+      <img data-src="images/anhar-menu.webp" alt="Illustration of Anhar working at a laptop" width="720" height="720" decoding="async">
+      <figcaption>Anhar K P <span>Web developer · Kerala, India</span></figcaption>
+    </figure>
+  </div>
+</dialog>
 <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><button class="dialog-close" type="button" aria-label="Close project">×</button><div class="dialog-art" aria-hidden="true"></div><div class="dialog-copy"><p class="eyebrow"></p><h2 id="dialog-title"></h2><p class="dialog-summary"></p><a class="pill dialog-link" target="_blank" rel="noopener">Visit live site</a></div></div></dialog>
 <button class="chat-launch" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden>
   <span class="chat-icon" aria-hidden="true"></span> Ask about a project

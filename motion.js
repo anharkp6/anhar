@@ -6,12 +6,16 @@ const desktop = matchMedia("(min-width: 900px) and (min-height: 620px) and (pref
 const select = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const clamp = (value) => Math.min(1, Math.max(0, value));
-const set = (element, name, value) => element.style.setProperty(name, value);
+const set = (element, name, value) => {
+  const next = String(value);
+  if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
+};
 const work = select(".work");
 const pin = select(".work-pin");
 const gallery = select(".gallery");
 const projects = all(".project");
 const buttons = all(".project-open");
+const stackSection = select(".stack");
 const stack = all("[data-stack]");
 const hero = select(".hero");
 const marquee = select(".marquee");
@@ -39,10 +43,11 @@ function draw() {
   set(hero, "--hero-shift", `${heroProgress * 34}px`);
   set(hero, "--hero-scale", 1.04 + heroProgress * .09);
 
-  const progress = desktop.matches ? clamp(-work.getBoundingClientRect().top / Math.max(1, travel)) : 1;
+  const workRect = work.getBoundingClientRect();
+  const progress = desktop.matches ? clamp(-workRect.top / Math.max(1, travel)) : 1;
   set(work, "--gallery-shift", `${-progress * travel}px`);
   set(work, "--gallery-progress", progress);
-  projects.forEach((project) => {
+  if (workRect.bottom >= 0 && workRect.top < height) projects.forEach((project) => {
     const rect = project.getBoundingClientRect();
     const amount = desktop.matches
       ? Math.min(clamp((innerWidth - rect.left) / (rect.width * .75)), clamp((height - rect.top) / (rect.height * .55)))
@@ -51,7 +56,8 @@ function draw() {
     set(project, "--zoom", 1 + (1 - amount) * .26);
   });
 
-  stack.forEach((card, index) => {
+  const stackRect = stackSection.getBoundingClientRect();
+  if (stackRect.bottom >= 0 && stackRect.top < height) stack.forEach((card, index) => {
     const next = stack[index + 1];
     const currentTop = card.getBoundingClientRect().top;
     const overlap = next ? clamp((height - next.getBoundingClientRect().top) / (height * .85)) : 0;
