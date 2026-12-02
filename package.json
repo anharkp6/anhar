@@ -1,0 +1,12 @@
+{
+  "name": "anhar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "node hosting/build.mjs",
+    "start": "node hosting/server.mjs",
+    "password:hash": "node hosting/password.mjs"
+  }
+}

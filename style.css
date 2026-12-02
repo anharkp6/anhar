@@ -542,3 +542,17 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   .stack { grid-template-columns: 1fr; }
   .stack article { min-height: 14rem; }
 }
+
+.portfolio-questions {
+  padding: clamp(3.75rem, 7vw, 7rem) var(--gutter);
+  background: #e4ebf8;
+}
+.portfolio-questions h2 { margin: .75rem 0 1.75rem; font-size: clamp(3.25rem, 7vw, 7rem); }
+.portfolio-questions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 0; }
+.portfolio-questions dl > div { border-top: 1px solid var(--rule); padding: .9rem 0; }
+.portfolio-questions dt { font-weight: 700; font-size: clamp(1rem, 2vw, 1.3rem); }
+.portfolio-questions dd { margin: .45rem 0 0; max-width: 55ch; line-height: 1.6; }
+.portfolio-questions a { color: var(--brand); text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 680px) {
+  .portfolio-questions dl { grid-template-columns: 1fr; }
+}
