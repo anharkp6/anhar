@@ -9,9 +9,6 @@ const set = (element, name, value) => {
   const next = String(value);
   if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
 };
-const work = select(".work");
-const gallery = select(".gallery");
-const projects = all(".project");
 const buttons = all(".project-open");
 const marquee = select(".marquee");
 const footer = select(".footer-mark");
@@ -73,31 +70,14 @@ function schedule() {
   if (!frame) frame = requestAnimationFrame(draw);
 }
 
-function galleryPosition() {
-  const end = Math.max(1, gallery.scrollWidth - gallery.clientWidth);
-  set(work, "--gallery-progress", clamp(gallery.scrollLeft / end));
-}
-
 function resetMotion() {
   if (reduced.matches) {
     for (const element of [...scenes, marquee, footer]) {
       [...element.style].filter((property) => property.startsWith("--")).forEach((property) => element.style.removeProperty(property));
     }
   }
-  galleryPosition();
   schedule();
 }
-
-all("[data-step]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const end = gallery.scrollWidth - gallery.clientWidth;
-    const step = Number(button.dataset.step);
-    let next = gallery.scrollLeft + step * (projects[1].offsetLeft - projects[0].offsetLeft);
-    if (step > 0 && gallery.scrollLeft >= end - 2) next = 0;
-    if (step < 0 && gallery.scrollLeft <= 2) next = end;
-    gallery.scrollTo({ left: next, behavior: reduced.matches ? "instant" : "smooth" });
-  });
-});
 
 const projectInfo = {
   abcon: ["WordPress", "A brand growth consultancy in Dubai. This is also the motion reference for this portfolio.", "https://abconbranding.com/"],
@@ -131,7 +111,6 @@ dialog.addEventListener("click", (event) => {
 dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 
 addEventListener("scroll", schedule, { passive: true });
-gallery.addEventListener("scroll", galleryPosition, { passive: true });
 addEventListener("resize", resetMotion);
 reduced.addEventListener("change", resetMotion);
 resetMotion();
