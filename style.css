@@ -866,12 +866,12 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
 .hero-portrait {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 32%;
+  inset: 4.5rem 0 0 32%;
   display: block;
 }
 
 .hero-art { height: 100%; background: transparent; }
-.hero-art img { object-position: 50% 34%; }
+.hero-art img { object-position: 50% 0; transform-origin: center top; }
 .hero::after {
   content: "";
   position: absolute;
@@ -920,8 +920,8 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
     min-height: max(42rem, 90svh);
     padding-bottom: 2.75rem;
   }
-  .hero-portrait { inset: 3rem 0 9rem; }
-  .hero-art img { object-position: 58% 24%; }
+  .hero-portrait { inset: 4.5rem 0 9rem; }
+  .hero-art img { object-position: 58% 0; }
   .hero::after {
     background: linear-gradient(0deg, #102038 20%, #102038e0 36%, #10203815 69%);
   }
