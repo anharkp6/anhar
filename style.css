@@ -878,7 +878,7 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #102038 26%, #102038db 42%, #10203820 78%), linear-gradient(0deg, #102038ad, transparent 55%);
+  background: linear-gradient(90deg, #102038 32%, #102038eb 41%, #10203820 69%), linear-gradient(0deg, #1020388c, transparent 55%);
 }
 
 .portfolio-experience-strip {
@@ -917,14 +917,25 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
 
 @media (max-width: 760px) {
   .hero {
-    min-height: max(42rem, 90svh);
-    padding-bottom: 2.75rem;
+    min-height: auto;
+    gap: 0;
+    padding: 4.5rem 0 0;
   }
-  .hero-portrait { inset: 4.5rem 0 9rem; }
-  .hero-art img { object-position: 58% 0; }
-  .hero::after {
-    background: linear-gradient(0deg, #102038 20%, #102038e0 36%, #10203815 69%);
+  .hero-portrait {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    grid-row: 1;
+    height: clamp(15rem, 68vw, 26rem);
   }
+
+  .hero-art img, .js .hero-art img {
+    object-position: 50% 12%;
+    transform: none;
+  }
+
+  .hero-copy { padding: 1.75rem var(--gutter) 2.75rem; }
+  .hero::after { content: none; }
   .hero h1 { font-size: clamp(4.4rem, 15vw, 7rem); }
   .portfolio-experience-strip { gap: .7rem 1.5rem; }
   .work .gallery { grid-template-columns: minmax(0, 1fr); }
