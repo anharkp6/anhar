@@ -60,8 +60,8 @@
 <meta name="theme-color" content="#f1f4fa">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261216b">
-<script src="motion.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="style.css?v=20261216-motion">
+<script src="motion.js?v=20261216-motion" defer></script>
 <script src="contact.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="navigation.js" defer></script>
@@ -77,7 +77,8 @@
   </button>
 </header>
 <main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="hero-sequence" id="top">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow" data-content-text="top.text.1">Web developer · Kerala, India</p>
     <h1 id="hero-title"><span><b><span class="hero-given-name" data-inline-name data-content-text="top.text.2">Anhar</span> <i data-content-text="top.text.3">K P</i></b></span></h1>
@@ -86,11 +87,14 @@
     <div class="hero-actions"><a href="#work" data-content-link="top.link.1">View selected work</a><a href="#about" data-content-link="top.link.2">Get to know me</a><a class="hero-services" href="hubspot-cms-development/">HubSpot CMS services</a></div>
   </div>
   <figure class="hero-portrait">
-    <div class="hero-art" data-scroll-scene="lead"><img src="images/anhar-blue-900.webp" srcset="images/anhar-blue-480.webp 480w, images/anhar-blue-900.webp 900w" sizes="(max-width: 760px) 100vw, 70vw" alt="Anhar K P standing in a light blue shirt" width="900" height="900" fetchpriority="high" decoding="async" data-content-image="top.image.1" data-content-alt="top.alt.1"></div>
+    <div class="hero-art"><img src="images/anhar-blue-900.webp" srcset="images/anhar-blue-480.webp 480w, images/anhar-blue-900.webp 900w" sizes="(max-width: 760px) 100vw, 70vw" alt="Anhar K P standing in a light blue shirt" width="900" height="900" fetchpriority="high" decoding="async" data-content-image="top.image.1" data-content-alt="top.alt.1"></div>
   </figure>
+  <a class="hero-scroll-cue" href="#experience-strip">Scroll to explore</a>
 </section>
-<aside class="portfolio-experience-strip" aria-label="Professional experience">
+</div>
+<aside class="portfolio-experience-strip" id="experience-strip" aria-label="Professional experience">
   <a href="#experience">Experience</a>
+  <div class="experience-ticker"><div class="experience-ticker-track">
   <ul>
     <li>Straight Growth</li>
     <li>Growmeda</li>
@@ -99,6 +103,8 @@
     <li>WX Digital Agency</li>
     <li>Limenzy Technologies</li>
   </ul>
+  </div></div>
+  <button class="experience-ticker-toggle" type="button" hidden>Pause motion</button>
 </aside>
 <section class="work" id="work" data-progress aria-labelledby="work-title">
  <div class="work-pin">

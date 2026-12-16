@@ -16,6 +16,17 @@ const dialog = select("#project-dialog");
 let frame = 0;
 let opener;
 const hero = select(".hero");
+const heroSequence = select(".hero-sequence");
+const ticker = select(".experience-ticker-track");
+const tickerCopy = ticker.firstElementChild.cloneNode(true);
+tickerCopy.setAttribute("aria-hidden", "true");
+ticker.append(tickerCopy);
+const tickerToggle = select(".experience-ticker-toggle");
+
+tickerToggle.addEventListener("click", () => {
+  const paused = ticker.classList.toggle("is-paused");
+  tickerToggle.textContent = paused ? "Resume motion" : "Pause motion";
+});
 const scenes = all("[data-scroll-scene]");
 const nearbyScenes = new Set();
 const sceneObserver = new IntersectionObserver((entries) => {
@@ -41,16 +52,17 @@ function draw() {
   if (reduced.matches) return;
 
   const height = innerHeight;
+  const heroTravel = Math.max(1, heroSequence.offsetHeight - hero.offsetHeight);
+  const heroProgress = clamp(-heroSequence.getBoundingClientRect().top / heroTravel);
+  set(hero, "--hero-progress", heroProgress.toFixed(3));
+
   const distance = Math.min(110, height * .14);
   const positions = [...nearbyScenes].map((scene) => {
     const rect = scene.getBoundingClientRect();
-    const lead = scene.dataset.scrollScene === "lead";
-    const progress = lead
-      ? clamp(-hero.getBoundingClientRect().top / height)
-      : clamp((height - rect.top) / (height + rect.height));
+    const progress = clamp((height - rect.top) / (height + rect.height));
     const direction = scene.dataset.scrollScene === "reverse" ? -1 : 1;
     const span = scene.matches(".story-photo, .project-image") ? Math.min(distance, rect.height * .21) : distance;
-    const offset = lead ? progress * distance : (progress - .5) * span * direction;
+    const offset = (progress - .5) * span * direction;
     return { scene, offset, progress };
   });
   for (const { scene, offset, progress } of positions) {
@@ -71,8 +83,9 @@ function schedule() {
 }
 
 function resetMotion() {
+  tickerToggle.hidden = reduced.matches;
   if (reduced.matches) {
-    for (const element of [...scenes, marquee, footer]) {
+    for (const element of [hero, ...scenes, marquee, footer]) {
       [...element.style].filter((property) => property.startsWith("--")).forEach((property) => element.style.removeProperty(property));
     }
   }
@@ -80,7 +93,7 @@ function resetMotion() {
 }
 
 const projectInfo = {
-  abcon: ["WordPress", "A brand growth consultancy in Dubai. This is also the motion reference for this portfolio.", "https://abconbranding.com/"],
+  abcon: ["WordPress", "A brand growth consultancy in Dubai.", "https://abconbranding.com/"],
   expansion: ["HubSpot CMS", "A website for a global employment and expansion services provider.", "https://www.globalexpansion.com/"],
   velsera: ["HubSpot CMS", "A website for a precision medicine and bioinformatics company.", "https://velsera.com/"],
   braintrust: ["HubSpot CMS", "A website for a talent platform that connects companies with skilled professionals.", "https://www.usebraintrust.com/"]

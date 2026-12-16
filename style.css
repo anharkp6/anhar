@@ -940,3 +940,74 @@ html:not(.js) .gallery-controls,html:not(.js) .project-open{pointer-events:none}
   .portfolio-experience-strip { gap: .7rem 1.5rem; }
   .work .gallery { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hero-scroll-cue {
+  justify-self: start;
+  width: fit-content;
+  padding: .55rem .95rem;
+  border: 1px solid #ffffff70;
+  border-radius: 2rem;
+  background: #102038d9;
+  font-weight: 700;
+}
+
+#experience-strip { scroll-margin-top: 4.5rem; }
+.experience-ticker { flex: 1 1 34rem; min-width: 0; overflow: hidden; container-type: inline-size; }
+.experience-ticker-track [aria-hidden="true"] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .experience-ticker-track { display: flex; width: max-content; animation: experience-ticker 24s linear infinite; }
+  .js .experience-ticker-track ul { flex: none; flex-wrap: nowrap; min-width: 100cqw; justify-content: space-between; padding-inline-end: 2.2rem; }
+  .js .experience-ticker-track [aria-hidden="true"] { display: flex; }
+  .experience-ticker:hover .experience-ticker-track,
+  .experience-ticker-track.is-paused { animation-play-state: paused; }
+
+  .js .hero-art img {
+    scale: 1.16;
+    animation: portrait-arrive 4s cubic-bezier(.2,.65,.25,1) both;
+  }
+
+  @media (min-width: 761px) and (min-height: 620px) {
+    .js .hero-sequence { min-height: 155svh; }
+    .js .hero {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+    }
+
+    .js .hero-art img {
+      transform: translate3d(0, calc(-8% * var(--hero-progress, 0)), 0)
+        scale(calc(1 + .36 * var(--hero-progress, 0)));
+    }
+
+    .js .hero-scroll-cue {
+      position: absolute;
+      bottom: 1.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: calc(1 - .5 * var(--hero-progress, 0));
+    }
+  }
+}
+
+@keyframes portrait-arrive {
+  from { scale: 1; }
+  to { scale: 1.16; }
+}
+
+@keyframes experience-ticker {
+  to { transform: translateX(-50%); }
+}
+
+
+.experience-ticker-toggle {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  padding: .3rem .65rem;
+  font-size: .875rem;
+}
+
+@media (max-width: 760px), (max-height: 619px), (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue { margin: 0 var(--gutter) 1.25rem; }
+}
